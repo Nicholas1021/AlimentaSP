@@ -1,0 +1,29 @@
+name: CI AlimentaSP
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter o código do repositório
+        uses: actions/checkout@v4
+
+      - name: Exibir a versão do PHP
+        run: php -v
+
+      - name: Verificar a sintaxe dos arquivos PHP
+        run: find . -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Empacotar a aplicação
+        run: zip -r alimentasp.zip . -x ".git/*"
+
+      - name: Publicar o artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: alimentasp
+          path: alimentasp.zip
